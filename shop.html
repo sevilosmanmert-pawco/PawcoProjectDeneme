@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pawco Mağaza – Kedi ve köpek ürünleri. Mama, oyuncak, aksesuar." />
+  <title>Mağaza – Pawco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<main>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Sayfa yolu">
+        <a href="index.html">Ana Sayfa</a>
+        <span class="breadcrumb-sep"><i class="fas fa-chevron-right" style="font-size:.65rem"></i></span>
+        <span>Mağaza</span>
+      </nav>
+      <h1>Mağaza</h1>
+      <p>Kedi ve köpekler için özenle seçilmiş 500+ ürün</p>
+    </div>
+  </div>
+
+  <!-- PHOTO BANNER -->
+  <div style="width:100%;height:260px;overflow:hidden;position:relative">
+    <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=1400&q=80&auto=format&fit=crop"
+      alt="Kedi ve köpek" style="width:100%;height:100%;object-fit:cover;object-position:center 60%" loading="lazy" />
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(172,64,30,.52),rgba(0,0,0,.1))"></div>
+    <div style="position:absolute;inset:0;display:flex;align-items:center">
+      <div class="container">
+        <p style="color:#fff;font-size:1.25rem;font-weight:700;margin-bottom:6px">500+ Ürün Sizi Bekliyor</p>
+        <p style="color:rgba(255,255,255,.8);font-size:.95rem">Kedi ve köpekler için özenle seçilmiş premium koleksiyon</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOP CONTENT -->
+  <section class="section" aria-label="Ürün Listesi">
+    <div class="container">
+      <div class="shop-layout">
+
+        <!-- SIDEBAR FILTERS -->
+        <aside class="shop-sidebar" aria-label="Filtreler">
+
+          <div class="sidebar-block">
+            <div class="sidebar-title">Hayvan Türü</div>
+            <div class="filter-chip-group" role="group" aria-label="Hayvan türü">
+              <button class="filter-chip active" data-filter-type="all">Tümü</button>
+              <button class="filter-chip" data-filter-type="cat"><i class="fas fa-cat"></i> Kedi</button>
+              <button class="filter-chip" data-filter-type="dog"><i class="fas fa-dog"></i> Köpek</button>
+            </div>
+          </div>
+
+          <div class="sidebar-block">
+            <div class="sidebar-title">Kategori</div>
+            <div class="filter-chip-group" role="group" aria-label="Kategori">
+              <button class="filter-chip active" data-filter-cat="all">Tümü</button>
+              <button class="filter-chip" data-filter-cat="food">Mama</button>
+              <button class="filter-chip" data-filter-cat="toy">Oyuncak</button>
+              <button class="filter-chip" data-filter-cat="accessory">Aksesuar</button>
+            </div>
+          </div>
+
+          <div class="sidebar-block">
+            <div class="sidebar-title">Fiyat Aralığı</div>
+            <div class="price-range-wrap">
+              <div class="price-inputs">
+                <input type="number" id="price-min-input" class="price-input" value="0" min="0" max="1000" aria-label="Minimum fiyat" />
+                <span class="price-sep">–</span>
+                <input type="number" id="price-max-input" class="price-input" value="1000" min="0" max="1000" aria-label="Maksimum fiyat" />
+                <span class="price-sep">₺</span>
+              </div>
+              <input type="range" id="price-min" min="0" max="1000" value="0" step="10" aria-label="Fiyat alt sınırı" />
+              <input type="range" id="price-max" min="0" max="1000" value="1000" step="10" style="margin-top:8px" aria-label="Fiyat üst sınırı" />
+              <div style="font-size:.78rem;color:var(--gray-400);margin-top:10px;text-align:center" id="price-label">0₺ – 1000₺</div>
+            </div>
+          </div>
+
+          <div class="sidebar-block">
+            <div class="sidebar-title">Hızlı Filtre</div>
+            <div class="filter-chip-group" style="flex-direction:column">
+              <button class="filter-chip" data-filter-type="all" data-filter-cat="all" style="text-align:left;justify-content:flex-start">
+                <i class="fas fa-fire" style="color:var(--orange);width:16px"></i> İndirimli Ürünler
+              </button>
+              <button class="filter-chip" data-filter-type="all" data-filter-cat="all" style="text-align:left;justify-content:flex-start">
+                <i class="fas fa-star" style="color:#fbbf24;width:16px"></i> Yeni Gelenler
+              </button>
+            </div>
+          </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="shop-main">
+          <div class="shop-toolbar">
+            <span class="shop-count" id="shop-count" aria-live="polite">Tüm ürünler listeleniyor</span>
+            <select class="shop-sort" id="shop-sort" aria-label="Sırala">
+              <option value="default">Varsayılan Sıralama</option>
+              <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+              <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+              <option value="name">İsme Göre (A–Z)</option>
+            </select>
+          </div>
+          <div class="shop-grid" id="shop-grid" role="list" aria-label="Ürünler">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/components.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

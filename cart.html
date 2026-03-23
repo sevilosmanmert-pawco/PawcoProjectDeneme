@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sepetim – Pawco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<main>
+
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Sayfa yolu">
+        <a href="index.html">Ana Sayfa</a>
+        <span class="breadcrumb-sep"><i class="fas fa-chevron-right" style="font-size:.65rem"></i></span>
+        <a href="shop.html">Mağaza</a>
+        <span class="breadcrumb-sep"><i class="fas fa-chevron-right" style="font-size:.65rem"></i></span>
+        <span>Sepetim</span>
+      </nav>
+      <h1>Sepetim</h1>
+      <p>Seçtiğiniz ürünleri inceleyin ve alışverişi tamamlayın.</p>
+    </div>
+  </div>
+
+  <!-- PHOTO STRIP -->
+  <div style="background:var(--bg-warm);border-bottom:1px solid var(--gray-200);padding:18px 0">
+    <div class="container" style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=56&h=56&q=80&auto=format&fit=crop" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--orange)" loading="lazy" />
+        <span style="font-size:.85rem;font-weight:600;color:var(--gray-600)">Güvenli & Hızlı Teslimat</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=56&h=56&q=80&auto=format&fit=crop" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--orange)" loading="lazy" />
+        <span style="font-size:.85rem;font-weight:600;color:var(--gray-600)">30 Gün İade Garantisi</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=56&h=56&q=80&auto=format&fit=crop" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--orange)" loading="lazy" />
+        <span style="font-size:.85rem;font-weight:600;color:var(--gray-600)">150₺ Üzeri Kargo Ücretsiz</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" aria-label="Sepet">
+    <div class="container">
+
+      <!-- EMPTY STATE -->
+      <div id="cart-empty" class="cart-empty-state hidden" aria-live="polite">
+        <i class="fas fa-shopping-basket" aria-hidden="true"></i>
+        <h3>Sepetiniz boş</h3>
+        <p class="text-muted mb-24">Alışverişe başlamak için mağazamıza göz atın.</p>
+        <a href="shop.html" class="btn btn-primary">
+          <i class="fas fa-shopping-bag"></i> Alışverişe Başla
+        </a>
+      </div>
+
+      <!-- CART LAYOUT -->
+      <div class="cart-layout" id="cart-summary-wrap">
+        <div>
+          <!-- Table head -->
+          <div class="cart-table">
+            <div class="cart-table-head" aria-hidden="true">
+              <div>Ürün</div>
+              <div>Birim Fiyat</div>
+              <div>Adet</div>
+              <div>Toplam</div>
+              <div></div>
+            </div>
+            <!-- Items injected by JS -->
+            <div id="cart-container" role="list" aria-label="Sepet ürünleri"></div>
+          </div>
+
+          <!-- Continue shopping -->
+          <div class="d-flex align-center justify-between mt-20" style="flex-wrap:wrap;gap:12px">
+            <a href="shop.html" class="btn btn-ghost">
+              <i class="fas fa-arrow-left"></i> Alışverişe Devam Et
+            </a>
+            <div class="d-flex gap-8">
+              <div class="coupon-row" style="margin:0">
+                <input type="text" id="coupon-input" class="coupon-input" placeholder="Kupon kodu" aria-label="Kupon kodu" />
+                <button id="apply-coupon" class="btn btn-outline btn-sm">Uygula</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ORDER SUMMARY SIDEBAR -->
+        <div class="cart-summary" aria-label="Sipariş özeti">
+          <h3>Sipariş Özeti</h3>
+          <div class="summary-row">
+            <span>Ara Toplam</span>
+            <span id="summary-subtotal">–</span>
+          </div>
+          <div class="summary-row">
+            <span>Kargo</span>
+            <span id="summary-shipping">–</span>
+          </div>
+          <div class="summary-row">
+            <span style="font-size:.78rem;color:var(--gray-400)">150₺ üzeri kargo ücretsiz!</span>
+          </div>
+          <div class="summary-row total">
+            <span>Genel Toplam</span>
+            <span id="summary-total">–</span>
+          </div>
+          <button class="btn btn-primary btn-full mt-16" id="checkout-btn">
+            <i class="fas fa-lock"></i> Ödemeye Geç
+          </button>
+          <div style="text-align:center;margin-top:14px">
+            <div style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:.78rem;color:var(--gray-400)">
+              <i class="fas fa-shield-alt" style="color:var(--orange)"></i>
+              SSL ile güvenli ödeme
+            </div>
+          </div>
+          <!-- Payment icons -->
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:16px;opacity:.5">
+            <i class="fab fa-cc-visa" style="font-size:1.6rem"></i>
+            <i class="fab fa-cc-mastercard" style="font-size:1.6rem"></i>
+            <i class="fab fa-cc-paypal" style="font-size:1.6rem"></i>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<script src="js/components.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

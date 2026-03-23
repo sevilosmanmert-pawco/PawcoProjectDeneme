@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giriş Yap – Pawco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body{background:var(--bg-warm)}
+    .auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px}
+    .auth-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-xl);padding:48px 40px;width:100%;max-width:420px;box-shadow:var(--shadow-lg)}
+    .auth-logo{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--font-display);font-size:1.6rem;color:var(--gray-900);margin-bottom:32px;text-decoration:none}
+    .auth-logo .ico{background:var(--orange);width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.95rem}
+    .auth-tabs{display:flex;border-bottom:2px solid var(--gray-200);margin-bottom:28px}
+    .auth-tab{flex:1;padding:10px;text-align:center;font-size:.9rem;font-weight:700;color:var(--gray-400);background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .2s,border-color .2s;font-family:inherit}
+    .auth-tab.active{color:var(--orange);border-bottom-color:var(--orange)}
+    .auth-panel{display:none}
+    .auth-panel.active{display:block}
+    .back-link{display:block;text-align:center;margin-top:20px;font-size:.83rem;color:var(--gray-400)}
+    .back-link a{color:var(--orange)}
+  </style>
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-card">
+
+    <a href="index.html" class="auth-logo">
+      <div class="ico"><i class="fas fa-paw"></i></div>
+      Pawco
+    </a>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-panel="login">Giriş Yap</button>
+      <button class="auth-tab" data-panel="register">Kayıt Ol</button>
+    </div>
+
+    <!-- GİRİŞ -->
+    <div class="auth-panel active" id="panel-login">
+      <form id="login-form" novalidate>
+        <div class="form-group mb-16">
+          <label for="lg-name">Ad Soyad *</label>
+          <input type="text" id="lg-name" class="form-control" placeholder="Adınız Soyadınız" required autocomplete="name" />
+          <div class="form-error" role="alert"></div>
+        </div>
+        <div class="form-group mb-24">
+          <label for="lg-email">E-Posta *</label>
+          <input type="email" id="lg-email" class="form-control" placeholder="ornek@mail.com" required autocomplete="email" />
+          <div class="form-error" role="alert"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg">
+          <i class="fas fa-sign-in-alt"></i> Giriş Yap
+        </button>
+      </form>
+    </div>
+
+    <!-- KAYIT -->
+    <div class="auth-panel" id="panel-register">
+      <form id="register-form" novalidate>
+        <div class="form-group mb-16">
+          <label for="rg-name">Ad Soyad *</label>
+          <input type="text" id="rg-name" class="form-control" placeholder="Adınız Soyadınız" required autocomplete="name" />
+          <div class="form-error" role="alert"></div>
+        </div>
+        <div class="form-group mb-16">
+          <label for="rg-email">E-Posta *</label>
+          <input type="email" id="rg-email" class="form-control" placeholder="ornek@mail.com" required autocomplete="email" />
+          <div class="form-error" role="alert"></div>
+        </div>
+        <div class="form-group mb-24">
+          <label for="rg-phone">Telefon <span style="color:var(--gray-400);font-weight:400">(isteğe bağlı)</span></label>
+          <input type="tel" id="rg-phone" class="form-control" placeholder="+90 5XX XXX XX XX" autocomplete="tel" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg">
+          <i class="fas fa-user-plus"></i> Hesap Oluştur
+        </button>
+      </form>
+    </div>
+
+    <div class="back-link">
+      <a href="index.html"><i class="fas fa-arrow-left" style="font-size:.7rem"></i> Ana Sayfaya Dön</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Zaten giriş yaptıysa profile yönlendir
+  if (localStorage.getItem('pawco_session')) location.href = 'profile.html';
+
+  // Tab geçişi
+  document.querySelectorAll('.auth-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.auth-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
+    });
+  });
+
+  function validate(fields) {
+    let ok = true;
+    fields.forEach(el => {
+      const errEl = el.closest('.form-group')?.querySelector('.form-error');
+      let msg = '';
+      if (!el.value.trim()) msg = 'Bu alan zorunludur.';
+      else if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value)) msg = 'Geçerli e-posta girin.';
+      el.classList.toggle('error', !!msg);
+      if (errEl) { errEl.textContent = msg; errEl.classList.toggle('visible', !!msg); }
+      if (msg) ok = false;
+    });
+    return ok;
+  }
+
+  document.getElementById('login-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const n = document.getElementById('lg-name'), em = document.getElementById('lg-email');
+    if (!validate([n, em])) return;
+    localStorage.setItem('pawco_session', JSON.stringify({ name: n.value.trim(), email: em.value.trim(), phone: '' }));
+    const r = new URLSearchParams(location.search).get('redirect') || 'profile.html';
+    location.href = r;
+  });
+
+  document.getElementById('register-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const n = document.getElementById('rg-name'), em = document.getElementById('rg-email');
+    if (!validate([n, em])) return;
+    localStorage.setItem('pawco_session', JSON.stringify({ name: n.value.trim(), email: em.value.trim(), phone: document.getElementById('rg-phone').value.trim() }));
+    location.href = 'profile.html';
+  });
+</script>
+</body>
+</html>

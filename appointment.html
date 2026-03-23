@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Randevu – Pawco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<main>
+
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Sayfa yolu">
+        <a href="index.html">Ana Sayfa</a>
+        <span class="breadcrumb-sep"><i class="fas fa-chevron-right" style="font-size:.65rem"></i></span>
+        <span>Randevu</span>
+      </nav>
+      <h1>Randevu Al</h1>
+      <p>Evcil dostunuz için hızlı ve kolay randevu.</p>
+    </div>
+  </div>
+
+  <!-- PHOTO BANNER -->
+  <div style="width:100%;height:320px;overflow:hidden;position:relative">
+    <img src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?w=1400&q=80&auto=format&fit=crop"
+      alt="Veteriner kliniği" style="width:100%;height:100%;object-fit:cover;object-position:center 40%" loading="lazy" />
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(172,64,30,.55),rgba(0,0,0,.2))"></div>
+    <div style="position:absolute;bottom:32px;left:0;right:0">
+      <div class="container">
+        <p style="color:rgba(255,255,255,.9);font-size:1.1rem;font-weight:600">Uzman veteriner ekibimizle randevu alın</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" aria-label="Randevu Formu">
+    <div class="container">
+      <div class="appt-layout">
+
+        <!-- INFO SIDE -->
+        <div class="appt-info reveal-left">
+          <div class="section-eyebrow" style="margin-bottom:16px">Randevu</div>
+          <h1 class="section-title" style="text-align:left;margin-bottom:16px">
+            Uzman Veteriner<br><em style="font-style:italic;color:var(--orange)">Ekibimiz</em>
+          </h1>
+          <p>Modern kliniğimizde evcil dostunuza en iyi bakımı sunuyoruz. Alanında uzman ekibimizle, hafta içi ve hafta sonu randevu imkânı.</p>
+
+          <div class="appt-features mt-32">
+            <div class="appt-feature reveal" data-delay="0">
+              <div class="appt-feature-icon" aria-hidden="true">
+                <i class="fas fa-user-md"></i>
+              </div>
+              <div class="appt-feature-text">
+                <strong>Uzman Veteriner Ekibi</strong>
+                <span>10 yılı aşkın deneyimli veteriner hekimler</span>
+              </div>
+            </div>
+            <div class="appt-feature reveal" data-delay="80">
+              <div class="appt-feature-icon" aria-hidden="true">
+                <i class="fas fa-microscope"></i>
+              </div>
+              <div class="appt-feature-text">
+                <strong>Modern Klinik Altyapısı</strong>
+                <span>Gelişmiş tanı ve tedavi ekipmanları</span>
+              </div>
+            </div>
+            <div class="appt-feature reveal" data-delay="160">
+              <div class="appt-feature-icon" aria-hidden="true">
+                <i class="fas fa-calendar-check"></i>
+              </div>
+              <div class="appt-feature-text">
+                <strong>Hafta İçi & Sonu Açık</strong>
+                <span>Pzt–Cum 09:00–19:00 · Cmt 10:00–16:00</span>
+              </div>
+            </div>
+            <div class="appt-feature reveal" data-delay="240">
+              <div class="appt-feature-icon" aria-hidden="true">
+                <i class="fas fa-video"></i>
+              </div>
+              <div class="appt-feature-text">
+                <strong>Online / Klinikte Muayene</strong>
+                <span>Video görüşme veya yüz yüze tercih edin</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clinic hours box -->
+          <div style="margin-top:32px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:22px" class="reveal">
+            <div style="font-size:.78rem;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px">Çalışma Saatleri</div>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:.88rem">
+              <div style="display:flex;justify-content:space-between;color:var(--gray-600)">
+                <span>Pazartesi – Cuma</span><span style="font-weight:600;color:var(--gray-900)">09:00 – 19:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;color:var(--gray-600)">
+                <span>Cumartesi</span><span style="font-weight:600;color:var(--gray-900)">10:00 – 16:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;color:var(--gray-400)">
+                <span>Pazar</span><span style="font-weight:600">Kapalı</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FORM CARD -->
+        <div class="appt-form-card reveal-right">
+          <div class="appt-form-title">
+            <i class="fas fa-calendar-plus" style="color:var(--orange);margin-right:8px"></i>
+            Randevu Formu
+          </div>
+          <form id="appt-form" novalidate aria-label="Randevu formu">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="ap-name">Ad *</label>
+                <input type="text" id="ap-name" name="name" class="form-control"
+                  placeholder="Adınız" required autocomplete="given-name"
+                  data-validate="required" data-label="Ad" />
+                <div class="form-error" role="alert"></div>
+              </div>
+              <div class="form-group">
+                <label for="ap-surname">Soyad *</label>
+                <input type="text" id="ap-surname" name="surname" class="form-control"
+                  placeholder="Soyadınız" required autocomplete="family-name"
+                  data-validate="required" data-label="Soyad" />
+                <div class="form-error" role="alert"></div>
+              </div>
+              <div class="form-group">
+                <label for="ap-email">E-Posta *</label>
+                <input type="email" id="ap-email" name="email" class="form-control"
+                  placeholder="ornek@mail.com" required autocomplete="email"
+                  data-validate="required|email" data-label="E-Posta" />
+                <div class="form-error" role="alert"></div>
+              </div>
+              <div class="form-group">
+                <label for="ap-phone">Telefon *</label>
+                <input type="tel" id="ap-phone" name="phone" class="form-control"
+                  placeholder="+90 5XX XXX XX XX" required autocomplete="tel"
+                  data-validate="required|phone" data-label="Telefon" />
+                <div class="form-error" role="alert"></div>
+              </div>
+              <div class="form-group">
+                <label for="ap-pet">Evcil Hayvan Türü *</label>
+                <select id="ap-pet" name="petType" class="form-control select-styled"
+                  required data-validate="required" data-label="Hayvan Türü">
+                  <option value="">Seçiniz</option>
+                  <option value="cat">Kedi</option>
+                  <option value="dog">Köpek</option>
+                  <option value="bird">Kuş</option>
+                  <option value="rabbit">Tavşan</option>
+                  <option value="other">Diğer</option>
+                </select>
+                <div class="form-error" role="alert"></div>
+              </div>
+              <div class="form-group">
+                <label for="ap-service">Hizmet *</label>
+                <select id="ap-service" name="service" class="form-control select-styled"
+                  required data-validate="required" data-label="Hizmet">
+                  <option value="">Seçiniz</option>
+                  <option value="checkup">Genel Kontrol</option>
+                  <option value="vaccine">Aşılama</option>
+                  <option value="groom">Tımar & Bakım</option>
+                  <option value="dental">Diş Temizliği</option>
+                  <option value="surgery">Cerrahi Konsültasyon</option>
+                  <option value="online">Online Muayene</option>
+                </select>
+                <div class="form-error" role="alert"></div>
+              </div>
+              <div class="form-group">
+                <label for="ap-date">Tarih *</label>
+                <input type="date" id="ap-date" name="date" class="form-control"
+                  required data-validate="required" data-label="Tarih" />
+                <div class="form-error" role="alert"></div>
+              </div>
+              <div class="form-group">
+                <label for="ap-time">Saat *</label>
+                <input type="time" id="ap-time" name="time" class="form-control"
+                  required data-validate="required" data-label="Saat"
+                  min="09:00" max="18:00" step="3600" />
+                <div class="form-error" role="alert"></div>
+              </div>
+              <div class="form-group span-2">
+                <label for="ap-notes">Notlar / Ek Bilgi</label>
+                <textarea id="ap-notes" name="notes" class="form-control"
+                  placeholder="Hayvanınızın sağlık geçmişi, şikayetleri veya eklemek istedikleriniz..."
+                  rows="3"></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full btn-lg mt-8">
+              <i class="fas fa-calendar-check"></i> Randevu Oluştur
+            </button>
+            <p class="text-sm text-muted text-center mt-12">
+              Randevunuz onaylandıktan sonra SMS ve e-posta ile bilgilendirileceksiniz.
+            </p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Tarih min: bugün -->
+  <script>
+    (function(){
+      const dateInp = document.getElementById('ap-date');
+      if (!dateInp) return;
+      const today = new Date().toISOString().split('T')[0];
+      dateInp.min = today;
+    })();
+  </script>
+
+</main>
+
+<script src="js/components.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

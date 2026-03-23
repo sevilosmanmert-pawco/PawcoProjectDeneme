@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pawco – Kedi ve köpekler için premium ürünler, mama, oyuncak ve aksesuarlar." />
+  <title>Pawco – Evcil Dostlarınız İçin Her Şey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<main>
+
+  <!-- ═══════════════════════════════════════════
+       HERO SECTION
+  ═══════════════════════════════════════════ -->
+  <section class="hero" aria-label="Ana Sayfa Hero">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-circle hero-circle-1"></div>
+      <div class="hero-circle hero-circle-2"></div>
+      <div class="hero-circle hero-circle-3"></div>
+    </div>
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="hero-eyebrow">
+            <div class="hero-eyebrow-dot"></div>
+            Evcil dostlarınız için en iyisi
+          </div>
+          <h1 class="hero-title">
+            Tüylü Dostunuza<br>
+            <em>Özel</em> Ürünler
+          </h1>
+          <p class="hero-desc">
+            Kediler ve köpekler için özenle seçilmiş premium mama, oyuncak ve aksesuarlar.
+            Ücretsiz kargo ve 30 gün iade garantisiyle güvenli alışveriş.
+          </p>
+          <div class="hero-actions">
+            <a href="shop.html" class="btn btn-primary btn-lg">
+              <i class="fas fa-shopping-bag"></i>
+              Alışverişe Başla
+            </a>
+            <a href="appointment.html" class="btn btn-ghost btn-lg">
+              Randevu Al
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>2.500+</strong>
+              <span>Mutlu Müşteri</span>
+            </div>
+            <div class="hero-stat">
+              <strong>500+</strong>
+              <span>Ürün Çeşidi</span>
+            </div>
+            <div class="hero-stat">
+              <strong>4.9★</strong>
+              <span>Ortalama Puan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-blob-wrap">
+            <div class="hero-blob-bg"></div>
+            <div style="position:relative;width:340px;height:340px;border-radius:50%;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.15)">
+              <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=680&q=80&auto=format&fit=crop"
+                alt="Mutlu köpek" style="width:100%;height:100%;object-fit:cover" loading="eager" />
+            </div>
+            <div style="position:absolute;bottom:20px;right:-10px;width:130px;height:130px;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.12)">
+              <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=260&q=80&auto=format&fit=crop"
+                alt="Sevimli kedi" style="width:100%;height:100%;object-fit:cover" />
+            </div>
+            <div class="hero-badge">
+              <div class="hero-badge-icon">⭐</div>
+              <div>
+                <strong>4.9 / 5 Puan</strong>
+                <span>2.500+ değerlendirme</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#F8F9FA"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TRUST STRIP
+  ═══════════════════════════════════════════ -->
+  <section class="section-sm" style="background:var(--bg)" aria-label="Güven göstergeleri">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px">
+        <div class="reveal" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:18px 20px">
+          <div style="width:42px;height:42px;border-radius:var(--radius-sm);background:rgba(251,108,19,.1);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--orange);flex-shrink:0"><i class="fas fa-truck"></i></div>
+          <div><strong style="display:block;font-size:.9rem;font-weight:700">Ücretsiz Kargo</strong><span class="text-sm text-muted">150₺ üzeri siparişlerde</span></div>
+        </div>
+        <div class="reveal" data-delay="80" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:18px 20px">
+          <div style="width:42px;height:42px;border-radius:var(--radius-sm);background:rgba(251,108,19,.1);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--orange);flex-shrink:0"><i class="fas fa-shield-alt"></i></div>
+          <div><strong style="display:block;font-size:.9rem;font-weight:700">Güvenli Ödeme</strong><span class="text-sm text-muted">SSL korumalı alışveriş</span></div>
+        </div>
+        <div class="reveal" data-delay="160" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:18px 20px">
+          <div style="width:42px;height:42px;border-radius:var(--radius-sm);background:rgba(251,108,19,.1);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--orange);flex-shrink:0"><i class="fas fa-undo"></i></div>
+          <div><strong style="display:block;font-size:.9rem;font-weight:700">30 Gün İade</strong><span class="text-sm text-muted">Kolay iade garantisi</span></div>
+        </div>
+        <div class="reveal" data-delay="240" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:18px 20px">
+          <div style="width:42px;height:42px;border-radius:var(--radius-sm);background:rgba(251,108,19,.1);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--orange);flex-shrink:0"><i class="fas fa-headset"></i></div>
+          <div><strong style="display:block;font-size:.9rem;font-weight:700">7/24 Destek</strong><span class="text-sm text-muted">Her zaman yanınızdayız</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FEATURED PRODUCTS
+  ═══════════════════════════════════════════ -->
+  <section class="featured-section section" aria-label="Öne Çıkan Ürünler">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow reveal">Öne Çıkanlar</div>
+        <h2 class="section-title reveal">Seçili <em style="font-style:italic;color:var(--orange)">Ürünler</em></h2>
+        <p class="section-sub reveal">En çok tercih edilen, indirimli ve yeni ürünlerimizi keşfedin.</p>
+      </div>
+      <div class="featured-tabs reveal">
+        <button class="featured-tab active" data-filter="all">Tümü</button>
+        <button class="featured-tab" data-filter="cat"><i class="fas fa-cat"></i> Kedi</button>
+        <button class="featured-tab" data-filter="dog"><i class="fas fa-dog"></i> Köpek</button>
+      </div>
+      <div class="featured-grid" id="featured-grid" role="list" aria-label="Öne çıkan ürünler">
+        <!-- Injected by JS -->
+      </div>
+      <div class="text-center mt-40">
+        <a href="shop.html" class="btn btn-outline btn-lg reveal">
+          Tüm Ürünleri Gör <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       PROMO BANNER
+  ═══════════════════════════════════════════ -->
+  <section class="section-sm" aria-label="Kampanya">
+    <div class="container">
+      <div class="promo-banner reveal">
+        <div class="promo-text">
+          <h2>Yeni Üyelere Özel <br>%15 İndirim!</h2>
+          <p>İlk siparişinizde geçerli indirim fırsatını kaçırmayın. Hemen kayıt olun ve alışverişe başlayın.</p>
+          <div class="promo-cta">
+            <a href="shop.html" class="btn btn-primary" style="background:#fff;color:var(--orange-dk);">
+              <i class="fas fa-shopping-bag"></i> Hemen Alışveriş Yap
+            </a>
+            <span style="color:rgba(255,255,255,.7);font-size:.85rem;align-self:center">Kupon: <strong>YENI15</strong></span>
+          </div>
+        </div>
+        <div class="promo-emojis">🐱🐶</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       CATEGORIES
+  ═══════════════════════════════════════════ -->
+  <section class="section" aria-label="Kategoriler" style="background:var(--bg-warm)">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow reveal">Kategoriler</div>
+        <h2 class="section-title reveal">Ne Arıyorsunuz?</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px" role="list">
+        <a href="shop.html" class="reveal" role="listitem" style="display:block;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);overflow:hidden;text-decoration:none;transition:all .25s ease" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 48px rgba(28,24,21,.13)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+          <div style="height:180px;overflow:hidden">
+            <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=600&q=80&auto=format&fit=crop" alt="Kedi & köpek maması" style="width:100%;height:100%;object-fit:cover;transition:transform .4s ease" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform=''" />
+          </div>
+          <div style="padding:20px">
+            <h3 style="font-size:1rem;font-weight:700;color:var(--gray-900);margin-bottom:6px">Mamalar</h3>
+            <p style="font-size:.83rem;color:var(--gray-600)">Premium kedi & köpek mamaları</p>
+          </div>
+        </a>
+        <a href="shop.html" class="reveal" data-delay="100" role="listitem" style="display:block;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);overflow:hidden;text-decoration:none;transition:all .25s ease" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 48px rgba(28,24,21,.13)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+          <div style="height:180px;overflow:hidden">
+            <img src="https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?w=600&q=80&auto=format&fit=crop" alt="Kedi oyuncağı" style="width:100%;height:100%;object-fit:cover;transition:transform .4s ease" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform=''" />
+          </div>
+          <div style="padding:20px">
+            <h3 style="font-size:1rem;font-weight:700;color:var(--gray-900);margin-bottom:6px">Oyuncaklar</h3>
+            <p style="font-size:.83rem;color:var(--gray-600)">Eğlenceli & güvenli oyuncaklar</p>
+          </div>
+        </a>
+        <a href="shop.html" class="reveal" data-delay="200" role="listitem" style="display:block;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);overflow:hidden;text-decoration:none;transition:all .25s ease" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 48px rgba(28,24,21,.13)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+          <div style="height:180px;overflow:hidden">
+            <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=600&q=80&auto=format&fit=crop" alt="Evcil hayvan aksesuarları" style="width:100%;height:100%;object-fit:cover;transition:transform .4s ease" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform=''" />
+          </div>
+          <div style="padding:20px">
+            <h3 style="font-size:1rem;font-weight:700;color:var(--gray-900);margin-bottom:6px">Aksesuarlar</h3>
+            <p style="font-size:.83rem;color:var(--gray-600)">Tasma, yatak, taşıyıcı ve daha fazlası</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TESTIMONIALS
+  ═══════════════════════════════════════════ -->
+  <section class="section" aria-label="Müşteri Yorumları">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow reveal">Müşteri Yorumları</div>
+        <h2 class="section-title reveal">Mutlu Ebeveynler</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
+        <div class="reveal" style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:28px">
+          <div style="color:#fbbf24;font-size:.9rem;margin-bottom:14px">★★★★★</div>
+          <p style="font-size:.9rem;color:var(--gray-600);line-height:1.75;margin-bottom:18px">"Miyav çok memnun! Mamaları gerçekten kaliteli, kargoda hiç sorun yaşamadım. Kesinlikle tavsiye ederim."</p>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80&auto=format&fit=crop" alt="Müşteri" style="width:100%;height:100%;object-fit:cover" loading="lazy" /></div>
+            <div><strong style="display:block;font-size:.85rem">Ayşe K.</strong><span style="font-size:.78rem;color:var(--gray-400)">Kedi Sahibi</span></div>
+          </div>
+        </div>
+        <div class="reveal" data-delay="100" style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:28px">
+          <div style="color:#fbbf24;font-size:.9rem;margin-bottom:14px">★★★★★</div>
+          <p style="font-size:.9rem;color:var(--gray-600);line-height:1.75;margin-bottom:18px">"Köpeğim için aldığım ortopedik yatak mükemmel. Artık her sabah uyku gözleriyle yanıma geliyor 😄"</p>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&q=80&auto=format&fit=crop" alt="Müşteri" style="width:100%;height:100%;object-fit:cover" loading="lazy" /></div>
+            <div><strong style="display:block;font-size:.85rem">Emre T.</strong><span style="font-size:.78rem;color:var(--gray-400)">Köpek Sahibi</span></div>
+          </div>
+        </div>
+        <div class="reveal" data-delay="200" style="background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:28px">
+          <div style="color:#fbbf24;font-size:.9rem;margin-bottom:14px">★★★★★</div>
+          <p style="font-size:.9rem;color:var(--gray-600);line-height:1.75;margin-bottom:18px">"Randevu sistemi çok pratik. Veteriner kontrolü için hemen randevu alabildim. Teşekkürler Pawco!"</p>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80&auto=format&fit=crop" alt="Müşteri" style="width:100%;height:100%;object-fit:cover" loading="lazy" /></div>
+            <div><strong style="display:block;font-size:.85rem">Zeynep M.</strong><span style="font-size:.78rem;color:var(--gray-400)">Kedi & Köpek Sahibi</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO GALLERY STRIP -->
+  <section style="padding:0;overflow:hidden" aria-label="Galeri">
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);height:200px">
+      <div style="overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=300&q=80&auto=format&fit=crop" alt="Kedi" style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform=''" loading="lazy" />
+      </div>
+      <div style="overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=300&q=80&auto=format&fit=crop" alt="Köpek" style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform=''" loading="lazy" />
+      </div>
+      <div style="overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=300&q=80&auto=format&fit=crop" alt="Kedi yakın" style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform=''" loading="lazy" />
+      </div>
+      <div style="overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=300&q=80&auto=format&fit=crop" alt="Köpek yakın" style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform=''" loading="lazy" />
+      </div>
+      <div style="overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=300&q=80&auto=format&fit=crop" alt="Köpek oynuyor" style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform=''" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Three.js from CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/components.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

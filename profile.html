@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profilim – Pawco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    /* SIDEBAR */
+    .profile-sidebar {
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: sticky;
+      top: calc(70px + 16px);
+    }
+    .profile-avatar-wrap {
+      padding: 28px 24px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .profile-avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--mauve-lt), var(--orange));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 12px;
+      color: #fff;
+      font-family: var(--font-display);
+    }
+    .profile-name { font-weight: 700; font-size: 1rem; color: var(--gray-900); }
+    .profile-email { font-size: .8rem; color: var(--gray-400); margin-top: 2px; }
+    .profile-nav { padding: 10px 0; }
+    .profile-nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 20px;
+      font-size: .88rem; font-weight: 600;
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: all var(--transition);
+      border-left: 3px solid transparent;
+      border-right: none; border-top: none; border-bottom: none;
+      background: none; width: 100%; text-align: left;
+    }
+    .profile-nav-item i { width: 16px; text-align: center; }
+    .profile-nav-item:hover { color: var(--orange); background: rgba(251,108,19,.04); }
+    .profile-nav-item.active { color: var(--orange); background: rgba(251,108,19,.06); border-left-color: var(--orange); }
+    .profile-nav-item.danger { color: #ef4444; }
+    .profile-nav-item.danger:hover { background: #fef2f2; }
+    /* TABS */
+    .profile-tab { display: none; }
+    .profile-tab.active { display: block; }
+    .tab-card {
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      margin-bottom: 20px;
+    }
+    .tab-title {
+      font-size: 1rem; font-weight: 700;
+      color: var(--gray-900); margin-bottom: 22px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .tab-title i { color: var(--orange); }
+    /* ORDER CARD */
+    .order-card {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .order-card-head {
+      background: var(--gray-50);
+      padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .order-id { font-size: .8rem; font-weight: 700; color: var(--gray-400); }
+    .order-date { font-size: .8rem; color: var(--gray-400); }
+    .order-status {
+      font-size: .75rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 99px;
+    }
+    .status-processing { background: rgba(251,108,19,.1); color: var(--orange); }
+    .status-shipped    { background: rgba(59,130,246,.1);  color: #3b82f6; }
+    .status-delivered  { background: rgba(34,197,94,.1);   color: #16a34a; }
+    .status-cancelled  { background: #fef2f2; color: #ef4444; }
+    .order-items-list { padding: 14px 18px; }
+    .order-item-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--gray-100);
+      font-size: .88rem;
+    }
+    .order-item-row:last-child { border-bottom: none; }
+    .order-item-emoji {
+      width: 36px; height: 36px;
+      background: var(--gray-100); border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .order-item-name { flex: 1; font-weight: 600; color: var(--gray-900); }
+    .order-item-qty { color: var(--gray-400); font-size: .82rem; }
+    .order-item-price { font-weight: 700; color: var(--gray-900); white-space: nowrap; }
+    .order-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--gray-100);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .order-total { font-size: .9rem; font-weight: 700; color: var(--orange-dk); }
+    /* RETURN FORM */
+    .return-form { display: flex; flex-direction: column; gap: 14px; }
+    /* EMPTY STATE */
+    .empty-state {
+      text-align: center; padding: 48px 20px;
+      color: var(--gray-400);
+    }
+    .empty-state i { font-size: 2.5rem; margin-bottom: 12px; display: block; color: var(--gray-200); }
+    .empty-state p { font-size: .9rem; }
+    @media(max-width:768px){
+      .profile-layout { grid-template-columns: 1fr; }
+      .profile-sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<main>
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Sayfa yolu">
+        <a href="index.html">Ana Sayfa</a>
+        <span class="breadcrumb-sep"><i class="fas fa-chevron-right" style="font-size:.65rem"></i></span>
+        <span>Profilim</span>
+      </nav>
+      <h1>Profilim</h1>
+    </div>
+  </div>
+
+  <section class="section" aria-label="Profil">
+    <div class="container">
+      <div class="profile-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="profile-sidebar" aria-label="Profil menüsü">
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar" id="prof-avatar">?</div>
+            <div class="profile-name" id="prof-name">–</div>
+            <div class="profile-email" id="prof-email">–</div>
+          </div>
+          <nav class="profile-nav">
+            <button class="profile-nav-item active" data-tab="orders">
+              <i class="fas fa-box"></i> Siparişlerim
+            </button>
+            <button class="profile-nav-item" data-tab="returns">
+              <i class="fas fa-undo"></i> İade Taleplerim
+            </button>
+            <button class="profile-nav-item" data-tab="new-return">
+              <i class="fas fa-plus-circle"></i> Yeni İade Talebi
+            </button>
+            <button class="profile-nav-item" data-tab="settings">
+              <i class="fas fa-user-cog"></i> Hesap Ayarları
+            </button>
+            <button class="profile-nav-item" data-tab="password">
+              <i class="fas fa-lock"></i> Şifre Değiştir
+            </button>
+            <hr style="border:none; border-top:1px solid var(--gray-100); margin:8px 0">
+            <button class="profile-nav-item danger" id="logout-btn">
+              <i class="fas fa-sign-out-alt"></i> Çıkış Yap
+            </button>
+          </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div>
+
+          <!-- TAB: SİPARİŞLER -->
+          <div class="profile-tab active" id="tab-orders">
+            <div class="tab-card">
+              <div class="tab-title"><i class="fas fa-box"></i> Siparişlerim</div>
+              <div id="orders-list">
+                <div class="empty-state">
+                  <i class="fas fa-box-open"></i>
+                  <p>Henüz siparişiniz bulunmuyor.</p>
+                  <a href="shop.html" class="btn btn-primary btn-sm" style="margin-top:14px; display:inline-flex">Alışverişe Başla</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: İADE TALEPLERİM -->
+          <div class="profile-tab" id="tab-returns">
+            <div class="tab-card">
+              <div class="tab-title"><i class="fas fa-undo"></i> İade Taleplerim</div>
+              <div id="returns-list">
+                <div class="empty-state">
+                  <i class="fas fa-undo-alt"></i>
+                  <p>Henüz iade talebiniz bulunmuyor.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: YENİ İADE TALEBİ -->
+          <div class="profile-tab" id="tab-new-return">
+            <div class="tab-card">
+              <div class="tab-title"><i class="fas fa-plus-circle"></i> Yeni İade Talebi</div>
+              <p style="font-size:.9rem; color:var(--gray-600); margin-bottom:24px">
+                30 gün içindeki siparişleriniz için iade talebinde bulunabilirsiniz.
+              </p>
+              <form class="return-form" id="return-form" novalidate>
+                <div class="form-group">
+                  <label for="ret-order">Sipariş No *</label>
+                  <input type="text" id="ret-order" name="orderId" class="form-control"
+                    placeholder="Örn: #PW-1234567" required
+                    data-validate="required" data-label="Sipariş No" />
+                  <div class="form-error" role="alert"></div>
+                </div>
+                <div class="form-group">
+                  <label for="ret-product">Ürün Adı *</label>
+                  <input type="text" id="ret-product" name="product" class="form-control"
+                    placeholder="İade etmek istediğiniz ürün" required
+                    data-validate="required" data-label="Ürün Adı" />
+                  <div class="form-error" role="alert"></div>
+                </div>
+                <div class="form-group">
+                  <label for="ret-reason">İade Nedeni *</label>
+                  <select id="ret-reason" name="reason" class="form-control select-styled"
+                    required data-validate="required" data-label="Neden">
+                    <option value="">Neden Seçiniz</option>
+                    <option value="wrong">Yanlış ürün gönderildi</option>
+                    <option value="damaged">Ürün hasarlı geldi</option>
+                    <option value="notfit">Beklentimi karşılamadı</option>
+                    <option value="changed">Fikrim değişti</option>
+                    <option value="other">Diğer</option>
+                  </select>
+                  <div class="form-error" role="alert"></div>
+                </div>
+                <div class="form-group">
+                  <label for="ret-note">Açıklama</label>
+                  <textarea id="ret-note" name="note" class="form-control" rows="3"
+                    placeholder="Detaylı açıklama (isteğe bağlı)"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="align-self:flex-start">
+                  <i class="fas fa-paper-plane"></i> İade Talebi Gönder
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- TAB: HESAP AYARLARI -->
+          <div class="profile-tab" id="tab-settings">
+            <div class="tab-card">
+              <div class="tab-title"><i class="fas fa-user-cog"></i> Hesap Ayarları</div>
+              <form class="return-form" id="settings-form" novalidate>
+                <div class="form-grid" style="gap:16px">
+                  <div class="form-group">
+                    <label for="st-name">Ad *</label>
+                    <input type="text" id="st-name" name="name" class="form-control"
+                      required data-validate="required" data-label="Ad" />
+                    <div class="form-error" role="alert"></div>
+                  </div>
+                  <div class="form-group">
+                    <label for="st-surname">Soyad *</label>
+                    <input type="text" id="st-surname" name="surname" class="form-control"
+                      required data-validate="required" data-label="Soyad" />
+                    <div class="form-error" role="alert"></div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="st-email">E-Posta *</label>
+                  <input type="email" id="st-email" name="email" class="form-control"
+                    required data-validate="required|email" data-label="E-Posta" />
+                  <div class="form-error" role="alert"></div>
+                </div>
+                <div class="form-group">
+                  <label for="st-phone">Telefon</label>
+                  <input type="tel" id="st-phone" name="phone" class="form-control"
+                    data-validate="phone" data-label="Telefon" />
+                  <div class="form-error" role="alert"></div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="align-self:flex-start; margin-top:8px">
+                  <i class="fas fa-save"></i> Değişiklikleri Kaydet
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- TAB: ŞİFRE DEĞİŞTİR -->
+          <div class="profile-tab" id="tab-password">
+            <div class="tab-card">
+              <div class="tab-title"><i class="fas fa-lock"></i> Şifre Değiştir</div>
+              <form class="return-form" id="password-form" novalidate style="max-width:400px">
+                <div class="form-group">
+                  <label for="pw-current">Mevcut Şifre *</label>
+                  <input type="password" id="pw-current" name="currentPass" class="form-control"
+                    placeholder="••••••••" required
+                    data-validate="required" data-label="Mevcut Şifre" />
+                  <div class="form-error" role="alert"></div>
+                </div>
+                <div class="form-group">
+                  <label for="pw-new">Yeni Şifre *</label>
+                  <input type="password" id="pw-new" name="newPass" class="form-control"
+                    placeholder="En az 6 karakter" required
+                    data-validate="required|minLen:6" data-label="Yeni Şifre" />
+                  <div class="form-error" role="alert"></div>
+                </div>
+                <div class="form-group">
+                  <label for="pw-new2">Yeni Şifre Tekrar *</label>
+                  <input type="password" id="pw-new2" name="newPass2" class="form-control"
+                    placeholder="••••••••" required
+                    data-validate="required" data-label="Yeni Şifre Tekrar" />
+                  <div class="form-error" role="alert"></div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="align-self:flex-start; margin-top:8px">
+                  <i class="fas fa-key"></i> Şifreyi Güncelle
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div><!-- /main content -->
+      </div><!-- /profile-layout -->
+    </div>
+  </section>
+</main>
+
+<script src="js/components.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/script.js"></script>
+<script>
+  // ── Session ──
+  const session = JSON.parse(localStorage.getItem('pawco_session') || 'null');
+  if (!session) { location.href = 'login.html'; throw new Error('redirect'); }
+  const user = { name: session.name.split(' ')[0], surname: session.name.split(' ').slice(1).join(' ') || '', email: session.email, phone: session.phone || '' };
+  document.getElementById('prof-name').textContent   = session.name;
+  document.getElementById('prof-email').textContent  = session.email;
+  document.getElementById('prof-avatar').textContent = session.name[0].toUpperCase();
+
+  // ── Tab switching ──
+  document.querySelectorAll('.profile-nav-item[data-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.profile-nav-item').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ── Logout ──
+  document.getElementById('logout-btn').addEventListener('click', () => { localStorage.removeItem('pawco_session'); location.href = 'index.html'; });
+
+  // ── Render orders ──
+  function renderOrders() {
+    const orders = JSON.parse(localStorage.getItem('pawco_orders') || '[]');
+    const container = document.getElementById('orders-list');
+    if (!orders.length) return;
+    container.innerHTML = '';
+    const statusMap = {
+      processing: ['Hazırlanıyor', 'status-processing'],
+      shipped:    ['Kargoda',      'status-shipped'],
+      delivered:  ['Teslim Edildi','status-delivered'],
+      cancelled:  ['İptal',        'status-cancelled'],
+    };
+    orders.forEach(order => {
+      const [label, cls] = statusMap[order.status] || ['Bilinmiyor',''];
+      const itemsHTML = order.items.map(i => `
+        <div class="order-item-row">
+          <div class="order-item-emoji">${i.emoji}</div>
+          <div class="order-item-name">${i.name}</div>
+          <div class="order-item-qty">x${i.qty}</div>
+          <div class="order-item-price">${(i.price * i.qty).toLocaleString('tr-TR')}₺</div>
+        </div>`).join('');
+      const card = document.createElement('div');
+      card.className = 'order-card';
+      card.innerHTML = `
+        <div class="order-card-head">
+          <div>
+            <div class="order-id">Sipariş #${order.id}</div>
+            <div class="order-date">${new Date(order.date).toLocaleDateString('tr-TR', {day:'2-digit',month:'long',year:'numeric'})}</div>
+          </div>
+          <span class="order-status ${cls}">${label}</span>
+        </div>
+        <div class="order-items-list">${itemsHTML}</div>
+        <div class="order-foot">
+          <span class="order-total">Toplam: ${order.total.toLocaleString('tr-TR')}₺</span>
+          <button class="btn btn-ghost btn-sm req-return-btn" data-id="${order.id}">
+            <i class="fas fa-undo"></i> İade Talebi
+          </button>
+        </div>`;
+      container.appendChild(card);
+    });
+    // Quick return btn
+    container.querySelectorAll('.req-return-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('ret-order').value = '#PW-' + btn.dataset.id;
+        document.querySelectorAll('.profile-nav-item').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+        document.querySelector('[data-tab="new-return"]').classList.add('active');
+        document.getElementById('tab-new-return').classList.add('active');
+      });
+    });
+  }
+  renderOrders();
+
+  // ── Render returns ──
+  function renderReturns() {
+    const returns = JSON.parse(localStorage.getItem('pawco_returns') || '[]');
+    const container = document.getElementById('returns-list');
+    if (!returns.length) return;
+    container.innerHTML = '';
+    returns.forEach(r => {
+      const div = document.createElement('div');
+      div.className = 'order-card';
+      div.innerHTML = `
+        <div class="order-card-head">
+          <div>
+            <div class="order-id">İade #${r.id} · Sipariş: ${r.orderId}</div>
+            <div class="order-date">${new Date(r.date).toLocaleDateString('tr-TR', {day:'2-digit',month:'long',year:'numeric'})}</div>
+          </div>
+          <span class="order-status status-processing">Değerlendiriliyor</span>
+        </div>
+        <div class="order-items-list">
+          <div class="order-item-row">
+            <div class="order-item-name">${r.product}</div>
+            <div class="order-item-qty">${r.reason}</div>
+          </div>
+          ${r.note ? `<div style="font-size:.83rem;color:var(--gray-600);padding:6px 0">${r.note}</div>` : ''}
+        </div>`;
+      container.appendChild(div);
+    });
+  }
+  renderReturns();
+
+  // ── Settings form fill ──
+  document.getElementById('st-name').value    = session.name;
+  document.getElementById('st-surname').value = '';
+  document.getElementById('st-email').value   = session.email;
+  document.getElementById('st-phone').value   = session.phone || '';
+
+  document.getElementById('settings-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const newName = (document.getElementById('st-name').value.trim() + ' ' + document.getElementById('st-surname').value.trim()).trim();
+    session.name  = newName || session.name;
+    session.email = document.getElementById('st-email').value.trim() || session.email;
+    session.phone = document.getElementById('st-phone').value.trim();
+    localStorage.setItem('pawco_session', JSON.stringify(session));
+    document.getElementById('prof-name').textContent  = session.name;
+    document.getElementById('prof-email').textContent = session.email;
+    document.getElementById('prof-avatar').textContent = session.name[0].toUpperCase();
+    showToast('Bilgileriniz güncellendi ✓');
+  });
+
+  // ── Password form ──
+  document.getElementById('password-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const current = document.getElementById('pw-current').value;
+    const newPass  = document.getElementById('pw-new').value;
+    const newPass2 = document.getElementById('pw-new2').value;
+    if (newPass !== newPass2) { showToast('Şifreler eşleşmiyor.'); return; }
+    this.reset();
+    showToast('Şifreniz güncellendi ✓');
+  });
+
+  // ── Return form ──
+  document.getElementById('return-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const orderId  = document.getElementById('ret-order').value.trim();
+    const product  = document.getElementById('ret-product').value.trim();
+    const reason   = document.getElementById('ret-reason').value;
+    const note     = document.getElementById('ret-note').value.trim();
+    if (!orderId || !product || !reason) { showToast('Lütfen zorunlu alanları doldurun.'); return; }
+    // Basit localStorage kayıt
+    const rets = JSON.parse(localStorage.getItem('pawco_returns') || '[]');
+    rets.unshift({ id: Date.now(), orderId, product, reason, note, date: new Date().toISOString() });
+    localStorage.setItem('pawco_returns', JSON.stringify(rets));
+    this.reset();
+    renderReturns();
+    showToast('İade talebiniz alındı! En kısa sürede dönüş yapacağız. ✓');
+    // switch to returns tab
+    document.querySelectorAll('.profile-nav-item').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+    document.querySelector('[data-tab="returns"]').classList.add('active');
+    document.getElementById('tab-returns').classList.add('active');
+  });
+  // URL ?tab= parametresi
+  const _params = new URLSearchParams(location.search);
+  const _tab = _params.get('tab');
+  if (_tab) {
+    const _btn = document.querySelector('[data-tab="' + _tab + '"]');
+    if (_btn) _btn.click();
+  }
+</script>
+</body>
+</html>
+<!-- URL tab param handler - appended -->
